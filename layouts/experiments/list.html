@@ -1,0 +1,30 @@
+{{ define "main" }}
+  {{ $dir := "static/experiments" }}
+  {{- $items := slice -}}
+  {{- if fileExists $dir -}}
+    {{- range readDir $dir -}}
+      {{- if .IsDir -}}
+        {{- $name := .Name -}}
+        {{- $meta := dict "title" $name "url" (printf "/experiments/%s/" $name) -}}
+        {{- $items = $items | append $meta -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.description }}
+  <p>{{ . }}</p>
+  {{ end }}
+
+  {{- if $items -}}
+  <ul class="experiments-list">
+    {{- range sort $items "title" -}}
+    <li>
+      <a href="{{ .url }}">{{ .title }}</a>
+    </li>
+    {{- end -}}
+  </ul>
+  {{- else -}}
+  <p class="tl-empty">Nothing here yet.</p>
+  {{- end -}}
+{{ end }}

@@ -40,6 +40,11 @@ url = "/writing/"
 weight = 10
 
 [[menus.main]]
+name = "Experiments"
+url = "/experiments/"
+weight = 20
+
+[[menus.main]]
 name = "Slides"
 url = "/presentations/"
 weight = 30
